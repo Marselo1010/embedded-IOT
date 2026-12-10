@@ -3,9 +3,8 @@
 
 #include "ServoMotor.h"
 #include <Arduino.h>
-// ESP32 port: ServoTimer2 (AVR only) replaced by the ESP32Servo library (Library Manager: "ESP32Servo")
-#include <ESP32Servo.h>
 
+// ESP32 port: servo driven directly through the LEDC hardware PWM peripheral
 class ServoMotorImpl: public ServoMotor {
 
 public:
@@ -15,11 +14,10 @@ public:
   bool isOn();
   void setPosition(int angle);
   void off();
-    
+
 private:
-  int pin; 
+  int pin;
   bool _on;
-  Servo motor; 
 };
 
 #endif
