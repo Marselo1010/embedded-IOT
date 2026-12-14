@@ -7,9 +7,7 @@
 #define DEFAULT_STACK_SIZE 4096
 
 /*
- * ESP32 port of the assignment-2 Scheduler: same API (init/addTask), but each
- * Task runs in its own FreeRTOS task, ticked every getPeriod() ms via vTaskDelayUntil.
- * The cooperative Timer1-based loop (AVR only) is no longer needed: schedule() does nothing.
+ * Each task runs in its own FreeRTOS task, ticked every getPeriod() ms.
  * Tasks run concurrently -> shared state must be protected (mutex) by the caller.
  */
 class Scheduler {
