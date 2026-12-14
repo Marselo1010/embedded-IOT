@@ -1,0 +1,33 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+td {
+  border: 1px solid #ccc;
+  padding: 6px 16px;
+}
+
+button {
+  padding: 8px 12px;
+  margin-right: 8px;
+}
+
+#alarm-banner {
+  padding: 12px;
+  margin-bottom: 16px;
+  background: red;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.chart-container {
+  height: 300px;
+}

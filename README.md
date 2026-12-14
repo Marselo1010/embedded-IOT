@@ -4,7 +4,7 @@ Legenda: **[prof]** = dai lab del prof, **[radar]** = dal nostro assignment 2 (R
 
 ```
 assignment-03/
-├── rpt/                              # Room Physical Twin - ESP32-S3-DevKitC-1, PlatformIO (come l'assignment 2)
+├── rpt/                              # Room Physical Twin - ESP32 DevKit V1, PlatformIO (come l'assignment 2)
 │   ├── platformio.ini                [ok]   board esp32-s3-devkitc-1 + lib PubSubClient, ESP32Servo, ArduinoJson
 │   └── src/                          # src/ è nell'include path: "kernel/Task.h", "devices/Led.h", "config.h"
 │       ├── main.cpp                  [TODO] setup(): MsgService/Logger, HWPlatform, WiFi+MQTT, sched.addTask(...)
@@ -25,14 +25,12 @@ assignment-03/
 │       ├── model/
 │       │   ├── HWPlatform.h/.cpp     [TODO] stesso pattern del radar, con i device della stanza + test()
 │       │   └── Context.h/.cpp        [TODO] stato condiviso tra task (temp, luce, porta, presenza, alarm, comandi), con mutex
-│       ├── comm/
-│       │   └── MqttAgent.h/.cpp      [TODO] WiFi + PubSubClient: publish stato, subscribe comandi (base: _ref/esp-mqtt)
 │       └── tasks/
 │           ├── TestHWTask.h/.cpp     [radar] invariato, chiama HWPlatform::test()
 │           ├── LightTask.h/.cpp      [TODO] FSM luce (pulsante, comandi remoti, regole T1/T2 se fatte lato RPT)
 │           ├── DoorTask.h/.cpp       [TODO] FSM porta (LOCKED/UNLOCKED, servo)
 │           ├── SensingTask.h/.cpp    [TODO] lettura temperatura, luminosità, PIR -> Context
-│           └── CommTask.h/.cpp       [TODO] loop MQTT (client.loop, reconnect, publish periodico)
+│           └── CommTask.h/.cpp       [ok]   FSM WiFi/MQTT (base: _ref/esp-mqtt): publish stato JSON, subscribe comandi
 ├── rdt/                              # Room Digital Twin Service - Java 17, Maven, Vert.x 4.2.6
 │   ├── pom.xml                       [prof] pom di lab-11 mqtt-backend (Paho + vertx-mqtt + vertx-web) + exec plugin
 │   └── src/main/java/esiot/rdt/

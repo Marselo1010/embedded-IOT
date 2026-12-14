@@ -1,17 +1,17 @@
 package esiot.rdt;
 
 class DataPoint {
-	private double value;
+	private float value;
 	private long time;
 	private String place;
 	
-	public DataPoint(double value, long time, String place) {
+	public DataPoint(float value, long time, String place) {
 		this.value = value;
 		this.time = time;
 		this.place = place;
 	}
 	
-	public double getValue() {
+	public float getValue() {
 		return value;
 	}
 	

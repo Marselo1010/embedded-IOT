@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Room Digital Twin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>Room Digital Twin</h1>
+
+  <div id="alarm-banner" hidden>ALLARME: rilevata una presenza nella stanza!</div>
+
+  <table>
+    <tr><td>RPT</td><td id="online">--</td></tr>
+    <tr><td>Temperatura</td><td id="temperature">--</td></tr>
+    <tr><td>Luce</td><td id="light">--</td></tr>
+    <tr><td>Porta</td><td id="door">--</td></tr>
+    <tr><td>Presenza</td><td id="presence">--</td></tr>
+    <tr><td>Luminosità</td><td id="light-intensity">--</td></tr>
+    <tr><td>ALARM</td><td id="alarm">--</td></tr>
+  </table>
+
+  <div>
+    <button onclick="toggleLight()">Accendi / Spegni luce</button>
+    <button onclick="toggleDoor()">Apri / Chiudi porta</button>
+    <button onclick="toggleAlarm()">Attiva / Disattiva ALARM</button>
+  </div>
+
+  <h2>Storico temperatura (ultimi 5 minuti)</h2>
+  <div class="chart-container">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
