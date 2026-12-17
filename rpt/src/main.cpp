@@ -22,7 +22,6 @@ Context* pContext;
 
 void setup() {
   MsgService.init();
-  sched.init(50);
 
   Logger.log(":::::: Room Physical Twin ::::::");
 
@@ -61,5 +60,6 @@ void setup() {
 }
 
 void loop() {
-  sched.schedule();
+  // all the work is done by the FreeRTOS tasks: free the Arduino loop task
+  vTaskDelete(NULL);
 }
